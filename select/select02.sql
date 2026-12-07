@@ -132,7 +132,7 @@ select *
 from student
 order by name desc;
 
--- 학냔 내림차순 정렬 -> 이름과 학년만 조회
+-- 학년 내림차순 정렬 -> 이름과 학년만 조회
 select name, grade
 from student
 order by grade desc;
