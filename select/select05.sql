@@ -59,10 +59,44 @@ select
 	to_number('12,345', '99,999')
 ;
 
+select
+	to_char(12345, '99999'),
+	to_char(12345, '09999999'),
+	to_char(12345, '99999.99'),
+	to_char(12345, '99,999.99'),
+	to_char(12345678, 'fm9,999,999,999')	-- fm은 앞쪽 공백 제거 
+;
 
+-- to_date
 
+select
+	--'2025-11-23' + 3
+	'2025-11-23' || 3,
+	'2025-11-23'::date + 3,	-- 일단위 계산
+	'2025-11-23'::date + 5,
+	'2025/11/23'::date + 5,
+	'20251123'::date + 8,
+	to_date('2025-03-04', 'yyyy-mm-dd'),
+	to_date('2025/03/04', 'yyyy/mm/dd'),
+	to_date('2025,03,04', 'yyyy,mm,dd')
+;
 
+select
+	'2026-03-23',
+	substr('2026-03-23', 6, 2),
+	to_date('2026-03-23', 'yyyy-mm-dd'),
+	'2026-03-23'::date, 
+	to_char('2026-03-23'::date, 'mm')
+;
 
+-- 이번달의 마지막 날 조회
+-- 다음달 1일 -> -1일
+
+select
+	current_date,
+	current_date + interval '1month',
+	(date_trunc('month', (current_date + interval '1month')))::date -1	-- 이번달 마지막날
+;
 
 
 
