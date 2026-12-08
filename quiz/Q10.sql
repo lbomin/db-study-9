@@ -57,9 +57,9 @@ select *
 from Student;
 
 select name, jumin,
-case
-	when substr(jumin,7,1)::int = 1 then '남성'
-	when substr(jumin,7,1)::int = 2 then '여성'
+case substr(jumin,7,1)
+	when '1' then '남성'
+	when '2' then '여성'
 	else '김보석'
 end 성별
 from Student
