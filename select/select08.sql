@@ -50,7 +50,7 @@ group by rollup(deptno, job)
 
 select deptno, job, avg(sal) 평균급여, count(*) 사원수
 from emp
-group by rollup(deptno, job)
+    group by rollup(deptno, job)
 order by 1, 2;
 
 group by rollup(job, deptno)
