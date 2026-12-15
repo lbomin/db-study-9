@@ -5,12 +5,12 @@ SELECT * FROM get_characters();
 -- 검색기
 select *
 from characters
-where gender not like '남성' and gender not like '여성'
+where name = '정보현'
 
--- 추가
+-- 쿼리 값 변경
 UPDATE characters
-SET height = 164
-WHERE name = '김보석'
+SET height = 162
+WHERE name = '김석민'
 RETURNING name, height;
 
 
